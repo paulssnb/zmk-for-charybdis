@@ -6,6 +6,8 @@ manifest:
       url-base: https://github.com/badjeff
     - name: zettaface
       url-base: https://github.com/zettaface
+    - name: naenote
+      url-base: https://github.com/naenote
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -16,6 +18,9 @@ manifest:
       revision: main
     - name: zmk-input-processor-keybind
       remote: zettaface
+      revision: main
+    - name: zmk-input-processor-movement-threshold
+      remote: naenote
       revision: main
       
   self:
