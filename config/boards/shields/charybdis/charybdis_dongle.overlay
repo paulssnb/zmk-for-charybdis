@@ -42,6 +42,11 @@
         wait-ms = <0>;
         tap-ms = <10>;
     };
+
+    zip_movement_drop: zip_movement_drop {
+        compatible = "zmk,input-processor-movement-drop";
+        #input-processor-cells = <0>;
+    };
 };
 
 &zip_temp_layer {
@@ -68,8 +73,6 @@
 
         caret {
         layers = <6>;
-        input-processors = <&zip_keybind_keys
-                            &zip_xy_scaler 1 16
-                            &zip_xy_scaler 1 16>;
-    };
+        input-processors = <&zip_keybind_keys &zip_movement_drop>;
+        };
 };
