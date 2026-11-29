@@ -3,6 +3,7 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/input_transform.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
 
 / {
     chosen {
@@ -43,9 +44,14 @@
         tap-ms = <10>;
     };
 
-    zip_movement_drop: zip_movement_drop {
-        compatible = "zmk,input-processor-movement-drop";
-        #input-processor-cells = <0>;
+    input_processors {
+        zip_xy_silence_mapper: zip_xy_silence_mapper {
+            compatible = "zmk,input-processor-code-mapper";
+            #input-processor-cells = <0>;
+            type = <INPUT_EV_REL>;
+            map = <INPUT_REL_X INPUT_REL_MISC
+                   INPUT_REL_Y INPUT_REL_MISC>;
+        };
     };
 };
 
@@ -73,6 +79,6 @@
 
         caret {
         layers = <6>;
-        input-processors = <&zip_keybind_keys &zip_movement_drop>;
+        input-processors = <&zip_keybind_keys &zip_xy_silence_mapper>;
         };
 };
